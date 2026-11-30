@@ -520,6 +520,35 @@ main:focus { outline: none; }
 .produto__acao--demo { color: #fff; }
 .produto__acao--demo:hover { color: var(--ciano); }
 
+/* ---------- Produtos em dois blocos: Sistemas e Sites prontos ---------- */
+.grupo { margin: 0 0 16px; font-size: 1.15rem; font-weight: 800; color: #fff; }
+.produtos + .grupo { margin-top: 44px; margin-bottom: 6px; }
+.grupo__texto { margin: 0 0 18px; color: #a9bbcb; font-size: .95rem; }
+.produtos--tres { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.produto--medio, .produto--site { padding: 22px; }
+.produto--medio .produto__topo { margin-bottom: 14px; }
+.produto--medio .produto__icone, .produto--site .produto__icone { width: 42px; height: 42px; border-radius: 12px; flex: none; }
+.produto--medio .produto__icone svg, .produto--site .produto__icone svg { width: 22px; height: 22px; }
+.produto--medio p, .produto--site p { font-size: .93rem; }
+.produto--medio .produto__acoes, .produto--site .produto__acoes { padding-top: 18px; }
+.produtos--tres .produto__acao { font-size: .85rem; gap: 6px; }
+.produtos--tres .produto__acoes .produto__acao { align-self: center; }
+.produtos--tres .produto__acoes { gap: 8px 12px; flex-wrap: wrap; }
+.produtos--tres .fale--cartao .botao { padding: 8px 14px; font-size: .85rem; }
+.produtos--tres > .produto > .produto__acao { min-height: 58px; padding-top: 18px; }
+.site__cabeca { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.site__cabeca h3 { margin: 0; }
+:root[data-tema="claro"] .grupo { color: var(--marca); }
+:root[data-tema="claro"] .grupo__texto { color: var(--texto-suave); }
+@media (min-width: 961px) {
+  .produtos--tres .produto { padding: 22px 18px; }
+  .produtos--tres .produto__acoes { flex-wrap: nowrap; gap: 10px; justify-content: space-between; }
+  .produtos--tres .fale--cartao .botao { padding: 8px 12px; font-size: .82rem; gap: 6px; white-space: nowrap; }
+  .produtos--tres .produto__acao { font-size: .82rem; white-space: nowrap; }
+  .produtos--tres .produto__acao svg { width: 15px; height: 15px; }
+}
+@media (max-width: 960px) { .produtos--tres { grid-template-columns: 1fr; } }
+
 /* ---------- Contato ---------- */
 .contato { position: relative; isolation: isolate; overflow: hidden; background: var(--noite); padding: 84px 0; text-align: center; }
 .contato__brilho {

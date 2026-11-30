@@ -28,7 +28,7 @@ assinatura/           assinatura de e-mail (https://hbone.com.br/assinatura/): p
 
 ## Mensagens prontas do WhatsApp (uma por origem, para saber de onde o contato veio)
 - Botão geral (abertura, contato, rodapé): "Olá! Vim pelo site da HbOne e gostaria de conversar sobre um projeto para o meu negócio."
-- Cartões: "Olá! Vi o HbOne Qualidade (ou OKR, Escolas, Menu Manaus) no site e …". Dentro das demonstrações, cada uma já manda a sua ("Estive testando a demonstração do HbOne …").
+- Cartões: "Olá! Vi o HbOne Qualidade (ou OKR, Escolas, Advocacia, Contabilidade, HbOne Menus) no site e …". Dentro das demonstrações, cada uma já manda a sua ("Estive testando a demonstração do HbOne …").
 - Para mudar: procure `wa.me/5592995062808?text=` no `index.html` (o texto vai codificado dentro do endereço do link).
 
 ## Publicar no servidor HB (Oracle)

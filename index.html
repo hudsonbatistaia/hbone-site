@@ -502,6 +502,33 @@ font-weight: 700; color: var(--ciano); text-decoration: none;
 .fale--cartao.aberto .fale__balao { transform: none; }
 .produto__acao--demo { color: #fff; }
 .produto__acao--demo:hover { color: var(--ciano); }
+.grupo { margin: 0 0 16px; font-size: 1.15rem; font-weight: 800; color: #fff; }
+.produtos + .grupo { margin-top: 44px; margin-bottom: 6px; }
+.grupo__texto { margin: 0 0 18px; color: #a9bbcb; font-size: .95rem; }
+.produtos--tres { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.produto--medio, .produto--site { padding: 22px; }
+.produto--medio .produto__topo { margin-bottom: 14px; }
+.produto--medio .produto__icone, .produto--site .produto__icone { width: 42px; height: 42px; border-radius: 12px; flex: none; }
+.produto--medio .produto__icone svg, .produto--site .produto__icone svg { width: 22px; height: 22px; }
+.produto--medio p, .produto--site p { font-size: .93rem; }
+.produto--medio .produto__acoes, .produto--site .produto__acoes { padding-top: 18px; }
+.produtos--tres .produto__acao { font-size: .85rem; gap: 6px; }
+.produtos--tres .produto__acoes .produto__acao { align-self: center; }
+.produtos--tres .produto__acoes { gap: 8px 12px; flex-wrap: wrap; }
+.produtos--tres .fale--cartao .botao { padding: 8px 14px; font-size: .85rem; }
+.produtos--tres > .produto > .produto__acao { min-height: 58px; padding-top: 18px; }
+.site__cabeca { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.site__cabeca h3 { margin: 0; }
+:root[data-tema="claro"] .grupo { color: var(--marca); }
+:root[data-tema="claro"] .grupo__texto { color: var(--texto-suave); }
+@media (min-width: 961px) {
+.produtos--tres .produto { padding: 22px 18px; }
+.produtos--tres .produto__acoes { flex-wrap: nowrap; gap: 10px; justify-content: space-between; }
+.produtos--tres .fale--cartao .botao { padding: 8px 12px; font-size: .82rem; gap: 6px; white-space: nowrap; }
+.produtos--tres .produto__acao { font-size: .82rem; white-space: nowrap; }
+.produtos--tres .produto__acao svg { width: 15px; height: 15px; }
+}
+@media (max-width: 960px) { .produtos--tres { grid-template-columns: 1fr; } }
 .contato { position: relative; isolation: isolate; overflow: hidden; background: var(--noite); padding: 84px 0; text-align: center; }
 .contato__brilho {
 position: absolute; inset: 0; z-index: -1;
@@ -881,18 +908,14 @@ background-image: linear-gradient(rgb(11 31 51 / .05) 1px, transparent 1px), lin
       <div class="largura">
         <p class="rotulo revelar">Produtos</p>
         <h2 class="revelar">Soluções prontas para usar</h2>
-        <p class="secao__intro revelar">Sistemas da HbOne que o seu negócio começa a usar sem precisar desenvolver do zero.</p>
-        <div class="produtos">
-          <article class="produto produto--fale revelar">
-            <div class="produto__topo">
-              <span class="produto__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v5H4z M14 15h6v5h-6z M7 9v4a2 2 0 0 0 2 2h5 M14 6.5h6 M17 4v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <span class="estado estado--disponivel">Disponível</span>
-            </div>
+        <p class="secao__intro revelar">Sistemas e sites da HbOne que o seu negócio começa a usar sem precisar desenvolver do zero.</p>
+        <h3 class="grupo revelar">Sistemas</h3>
+        <div class="produtos produtos--tres">
+          <article class="produto produto--fale produto--medio revelar">
+            <div class="produto__topo"><span class="produto__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v5H4z M14 15h6v5h-6z M7 9v4a2 2 0 0 0 2 2h5 M14 6.5h6 M17 4v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="estado estado--disponivel">Disponível</span></div>
             <h3>HbOne Qualidade</h3>
-            <p>Processos, riscos e auditorias num só lugar, com dono em cada etapa e aprovação registrada. Você escolhe o rigor, do modo Ágil ao ISO Completo, mede a maturidade da qualidade com o Diagnóstico de Maturidade e capacita a equipe com o Aprendizado, o curso dentro do sistema.</p>
-            <ul class="etiquetas"><li>Processos e Riscos</li><li>Maturidade</li><li>Modo ISO</li></ul>
-            <div class="produto__acoes">
-              <div class="fale fale--cartao">
+            <p>Processos, riscos e auditorias num só lugar, com dono em cada etapa e aprovação registrada.</p>
+            <div class="produto__acoes"><div class="fale fale--cartao">
                 <a class="botao botao--principal fale__botao" href="#contato" aria-controls="fale-produto">
                   Fale com a HbOne
                   <svg class="fale__seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -901,20 +924,13 @@ background-image: linear-gradient(rgb(11 31 51 / .05) 1px, transparent 1px), lin
                   <a class="fale__opcao" href="https://wa.me/5592995062808?text=Ol%C3%A1!%20Vi%20o%20HbOne%20Qualidade%20no%20site%20e%20quero%20entender%20como%20funciona%20para%20a%20minha%20empresa." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.4 19z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>WhatsApp<em>(92) 99506-2808</em></a>
                   <a class="fale__opcao" href="mailto:contato@hbone.com.br?subject=HbOne%20Qualidade" data-copiar="contato@hbone.com.br"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17v11h-17z M3.5 7l8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>E-mail<em>contato@hbone.com.br</em></a>
                 </div>
-              </div>
-              <a class="produto__acao produto__acao--demo" href="https://demo-qualidade.hbone.com.br" target="_blank" rel="noopener">Testar a demonstração <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            </div>
+              </div><a class="produto__acao produto__acao--demo" href="https://demo-qualidade.hbone.com.br" target="_blank" rel="noopener">Ver demonstração <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
           </article>
-          <article class="produto produto--fale revelar">
-            <div class="produto__topo">
-              <span class="produto__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg></span>
-              <span class="estado estado--disponivel">Disponível</span>
-            </div>
+          <article class="produto produto--fale produto--medio revelar">
+            <div class="produto__topo"><span class="produto__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg></span><span class="estado estado--disponivel">Disponível</span></div>
             <h3>HbOne OKR</h3>
-            <p>Objetivos, resultados e acompanhamento num só lugar, do alinhamento da empresa à rotina de cada pessoa. Tem check-ins, visão executiva em gráficos e o curso de OKR dentro do sistema.</p>
-            <ul class="etiquetas"><li>Foco</li><li>Alinhamento</li><li>Visão executiva</li></ul>
-            <div class="produto__acoes">
-              <div class="fale fale--cartao">
+            <p>Objetivos, resultados e check-ins, do alinhamento da empresa à rotina de cada pessoa.</p>
+            <div class="produto__acoes"><div class="fale fale--cartao">
                 <a class="botao botao--principal fale__botao" href="#contato" aria-controls="fale-okr">
                   Fale com a HbOne
                   <svg class="fale__seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -923,20 +939,22 @@ background-image: linear-gradient(rgb(11 31 51 / .05) 1px, transparent 1px), lin
                   <a class="fale__opcao" href="https://wa.me/5592995062808?text=Ol%C3%A1!%20Vi%20o%20HbOne%20OKR%20no%20site%20e%20quero%20entender%20como%20funciona%20para%20a%20minha%20empresa." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.4 19z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>WhatsApp<em>(92) 99506-2808</em></a>
                   <a class="fale__opcao" href="mailto:contato@hbone.com.br?subject=HbOne%20OKR" data-copiar="contato@hbone.com.br"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17v11h-17z M3.5 7l8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>E-mail<em>contato@hbone.com.br</em></a>
                 </div>
-              </div>
-              <a class="produto__acao produto__acao--demo" href="https://demo-okr.hbone.com.br" target="_blank" rel="noopener">Testar a demonstração <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            </div>
+              </div><a class="produto__acao produto__acao--demo" href="https://demo-okr.hbone.com.br" target="_blank" rel="noopener">Ver demonstração <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
           </article>
-          <article class="produto produto--fale revelar">
-            <div class="produto__topo">
-              <span class="produto__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.5 9 12 14l9.5-5z M6 11.5v4.5c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-4.5 M21.5 9v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <span class="estado estado--disponivel">Disponível</span>
-            </div>
-            <h3>HbOne Escolas</h3>
-            <p>Site pronto para escolas e creches, com pré-matrícula pelo WhatsApp, notícias, calendário letivo e dúvidas frequentes. Seu site no ar sem complicação: a HbOne monta, você aprova e as novidades da escola entram no site todo mês.</p>
-            <ul class="etiquetas"><li>Pré-matrícula</li><li>Notícias</li><li>Calendário</li></ul>
-            <div class="produto__acoes">
-              <div class="fale fale--cartao">
+          <article class="produto produto--medio revelar">
+            <div class="produto__topo"><span class="produto__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="estado estado--breve">Em breve</span></div>
+            <h3>HbOne Menus</h3>
+            <p>Cardápio digital em que o pedido cai direto no painel da loja, sem comissão por venda.</p>
+            <a class="produto__acao" href="https://wa.me/5592995062808?text=Ol%C3%A1!%20Vi%20o%20HbOne%20Menus%20no%20site%20e%20quero%20saber%20quando%20fica%20dispon%C3%ADvel." target="_blank" rel="noopener">Quero conhecer <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </article>
+        </div>
+        <h3 class="grupo revelar">Sites prontos para o seu segmento</h3>
+        <p class="grupo__texto revelar">A HbOne monta, você aprova e o site fica no ar sem complicação.</p>
+        <div class="produtos produtos--tres">
+          <article class="produto produto--fale produto--site revelar">
+            <div class="site__cabeca"><span class="produto__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.5 9 12 14l9.5-5z M6 11.5v4.5c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-4.5 M21.5 9v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Escolas</h3></div>
+            <p>Pré-matrícula pelo WhatsApp, notícias e calendário letivo.</p>
+            <div class="produto__acoes"><div class="fale fale--cartao">
                 <a class="botao botao--principal fale__botao" href="#contato" aria-controls="fale-escolas">
                   Fale com a HbOne
                   <svg class="fale__seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -945,20 +963,12 @@ background-image: linear-gradient(rgb(11 31 51 / .05) 1px, transparent 1px), lin
                   <a class="fale__opcao" href="https://wa.me/5592995062808?text=Ol%C3%A1!%20Vi%20o%20HbOne%20Escolas%20no%20site%20e%20gostaria%20de%20um%20site%20assim%20para%20a%20minha%20escola." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.4 19z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>WhatsApp<em>(92) 99506-2808</em></a>
                   <a class="fale__opcao" href="mailto:contato@hbone.com.br?subject=HbOne%20Escolas" data-copiar="contato@hbone.com.br"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17v11h-17z M3.5 7l8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>E-mail<em>contato@hbone.com.br</em></a>
                 </div>
-              </div>
-              <a class="produto__acao produto__acao--demo" href="https://demo-escola.hbone.com.br" target="_blank" rel="noopener">Testar a demonstração <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            </div>
+              </div><a class="produto__acao produto__acao--demo" href="https://demo-escola.hbone.com.br" target="_blank" rel="noopener">Ver demonstração <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
           </article>
-          <article class="produto produto--fale revelar">
-            <div class="produto__topo">
-              <span class="produto__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17 M7 20.5h10 M5 6.5h14 M5 6.5l-2.5 6a2.5 2.5 0 0 0 5 0z M19 6.5l-2.5 6a2.5 2.5 0 0 0 5 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <span class="estado estado--disponivel">Disponível</span>
-            </div>
-            <h3>HbOne Advocacia</h3>
-            <p>Site profissional para advogados e escritórios, com áreas de atuação, apresentação da equipe e contato direto pelo WhatsApp. Os textos são informativos, elaborados com base nas regras do Estatuto da OAB. A HbOne monta, você aprova e o site fica no ar sem complicação.</p>
-            <ul class="etiquetas"><li>Áreas de atuação</li><li>WhatsApp</li><li>Regras da OAB</li></ul>
-            <div class="produto__acoes">
-              <div class="fale fale--cartao">
+          <article class="produto produto--fale produto--site revelar">
+            <div class="site__cabeca"><span class="produto__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17 M7 20.5h10 M5 6.5h14 M5 6.5l-2.5 6a2.5 2.5 0 0 0 5 0z M19 6.5l-2.5 6a2.5 2.5 0 0 0 5 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Advocacia</h3></div>
+            <p>Áreas de atuação, equipe e contato pelo WhatsApp.</p>
+            <div class="produto__acoes"><div class="fale fale--cartao">
                 <a class="botao botao--principal fale__botao" href="#contato" aria-controls="fale-advocacia">
                   Fale com a HbOne
                   <svg class="fale__seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -967,20 +977,12 @@ background-image: linear-gradient(rgb(11 31 51 / .05) 1px, transparent 1px), lin
                   <a class="fale__opcao" href="https://wa.me/5592995062808?text=Ol%C3%A1!%20Vi%20o%20HbOne%20Advocacia%20no%20site%20e%20gostaria%20de%20um%20site%20assim%20para%20o%20meu%20escrit%C3%B3rio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.4 19z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>WhatsApp<em>(92) 99506-2808</em></a>
                   <a class="fale__opcao" href="mailto:contato@hbone.com.br?subject=HbOne%20Advocacia" data-copiar="contato@hbone.com.br"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17v11h-17z M3.5 7l8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>E-mail<em>contato@hbone.com.br</em></a>
                 </div>
-              </div>
-              <a class="produto__acao produto__acao--demo" href="https://demo-advocacia.hbone.com.br" target="_blank" rel="noopener">Testar a demonstração <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            </div>
+              </div><a class="produto__acao produto__acao--demo" href="https://demo-advocacia.hbone.com.br" target="_blank" rel="noopener">Ver demonstração <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
           </article>
-          <article class="produto produto--fale revelar">
-            <div class="produto__topo">
-              <span class="produto__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1z M8 7.5h8 M8.5 12h.01 M12 12h.01 M15.5 12h.01 M8.5 16h.01 M12 16h.01 M15.5 16h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <span class="estado estado--disponivel">Disponível</span>
-            </div>
-            <h3>HbOne Contabilidade</h3>
-            <p>Site profissional para escritórios de contabilidade, com serviços por perfil de cliente, prazos do ano, calculadora do limite do MEI e contato direto pelo WhatsApp. Os textos são informativos, elaborados com base no Código de Ética Profissional do Contador. A HbOne monta, você aprova e o site fica no ar sem complicação.</p>
-            <ul class="etiquetas"><li>Serviços por perfil</li><li>Prazos do ano</li><li>Calculadora MEI</li></ul>
-            <div class="produto__acoes">
-              <div class="fale fale--cartao">
+          <article class="produto produto--fale produto--site revelar">
+            <div class="site__cabeca"><span class="produto__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1z M8 7.5h8 M8.5 12h.01 M12 12h.01 M15.5 12h.01 M8.5 16h.01 M12 16h.01 M15.5 16h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Contabilidade</h3></div>
+            <p>Serviços por perfil, prazos do ano e calculadora do MEI.</p>
+            <div class="produto__acoes"><div class="fale fale--cartao">
                 <a class="botao botao--principal fale__botao" href="#contato" aria-controls="fale-contabilidade">
                   Fale com a HbOne
                   <svg class="fale__seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -989,19 +991,7 @@ background-image: linear-gradient(rgb(11 31 51 / .05) 1px, transparent 1px), lin
                   <a class="fale__opcao" href="https://wa.me/5592995062808?text=Ol%C3%A1!%20Vi%20o%20HbOne%20Contabilidade%20no%20site%20e%20gostaria%20de%20um%20site%20assim%20para%20o%20meu%20escrit%C3%B3rio%20de%20contabilidade." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.4 19z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>WhatsApp<em>(92) 99506-2808</em></a>
                   <a class="fale__opcao" href="mailto:contato@hbone.com.br?subject=HbOne%20Contabilidade" data-copiar="contato@hbone.com.br"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17v11h-17z M3.5 7l8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>E-mail<em>contato@hbone.com.br</em></a>
                 </div>
-              </div>
-              <a class="produto__acao produto__acao--demo" href="https://demo-contabilidade.hbone.com.br" target="_blank" rel="noopener">Testar a demonstração <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            </div>
-          </article>
-          <article class="produto revelar">
-            <div class="produto__topo">
-              <span class="produto__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <span class="estado estado--breve">Em breve</span>
-            </div>
-            <h3>Menu Manaus</h3>
-            <p>Cardápio digital para lanchonetes, açaiterias, cafeterias, pizzarias e restaurantes: o pedido cai direto no painel da loja, sem comissão por venda.</p>
-            <ul class="etiquetas"><li>Cardápio online</li><li>Pix</li><li>Painel de pedidos</li></ul>
-            <a class="produto__acao" href="https://wa.me/5592995062808?text=Ol%C3%A1!%20Vi%20o%20Menu%20Manaus%20no%20site%20e%20quero%20saber%20quando%20fica%20dispon%C3%ADvel." target="_blank" rel="noopener">Quero conhecer <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              </div><a class="produto__acao produto__acao--demo" href="https://demo-contabilidade.hbone.com.br" target="_blank" rel="noopener">Ver demonstração <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
           </article>
         </div>
       </div>
