@@ -172,7 +172,7 @@ main:focus { outline: none; }
 .abertura {
   position: relative; isolation: isolate;
   /* corta os brilhos nos lados e em cima, mas deixa o balão "Fale com a HbOne" passar da base */
-  clip-path: inset(0 0 -260px 0);
+  overflow-x: clip; clip-path: inset(0 0 -260px 0);
   background: var(--noite); color: #c9d6e2;
   padding: 136px 0 84px;
 }
