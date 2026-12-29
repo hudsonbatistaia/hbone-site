@@ -567,6 +567,29 @@ main:focus { outline: none; }
 @media (min-width: 961px) { .produtos--dois .produto__acoes { justify-content: flex-start; gap: 10px 24px; } }
 @media (max-width: 960px) { .produtos--tres, .produtos--dois { grid-template-columns: 1fr; } }
 
+/* ---------- Telas reais, preço e dúvidas ---------- */
+.tela__foto { display: block; width: 100%; height: auto; }
+.vitrine__legenda { margin: 22px 0 0; text-align: center; font-size: .82rem; color: #8ea4b6; }
+.produto__foto { display: block; width: calc(100% + 44px); max-width: none; height: auto; margin: -22px -22px 18px; border-bottom: 1px solid rgb(255 255 255 / .1); border-radius: var(--raio) var(--raio) 0 0; }
+.site__cabeca .estado { margin-left: auto; }
+.produto .produto__preco { flex: none; margin: 12px 0 0; font-size: .9rem; }
+.produto__preco strong { color: #fff; }
+.produtos--tres .produto__quero svg { width: 16px; height: 16px; }
+.produtos--tres .produto__quero:hover svg { transform: none; }
+@media (min-width: 961px) { .produto__foto { width: calc(100% + 36px); margin: -22px -18px 18px; } }
+@media (max-width: 480px) { .site__cabeca .estado { display: none; } }
+@media (max-width: 380px) { .produtos--tres .produto__ver { padding: 8px 14px; font-size: .84rem; gap: 6px; } .produtos--tres .produto__acoes .produto__quero { font-size: .84rem; } .topo nav { gap: 12px; } }
+.duvidas { max-width: 820px; border-top: 1px solid var(--borda); }
+.duvidas details { border-bottom: 1px solid var(--borda); }
+.duvidas summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 2px; cursor: pointer; font-size: 1.05rem; font-weight: 700; list-style: none; }
+.duvidas summary::-webkit-details-marker { display: none; }
+.duvidas summary::after { content: "+"; font-size: 1.5rem; line-height: 1; font-weight: 500; color: var(--destaque); }
+.duvidas details[open] summary::after { content: "–"; }
+.duvidas details p { margin: 0; padding: 0 40px 20px 2px; max-width: 68ch; }
+:root[data-tema="claro"] .produto__foto { border-bottom-color: var(--borda); }
+:root[data-tema="claro"] .produto__preco strong { color: var(--marca); }
+:root[data-tema="claro"] .vitrine__legenda { color: var(--texto-suave); }
+
 /* ---------- Contato ---------- */
 .contato { position: relative; isolation: isolate; overflow: hidden; background: var(--noite); padding: 84px 0; text-align: center; }
 .contato__brilho {
@@ -744,7 +767,8 @@ main:focus { outline: none; }
 }
 @media (max-width: 640px) {
   .largura { padding: 0 16px; }
-  .topo nav a:not(.topo__contato) { display: none; }
+  .topo nav a:not(.topo__contato):not(.topo__sempre) { display: none; }
+  .topo nav { gap: 16px; }
   .abertura { padding: 112px 0 60px; }
   .secao, .contato { padding: 56px 0; }
   .cartoes, .passos, .produtos { grid-template-columns: 1fr; }

@@ -120,7 +120,7 @@ if ('IntersectionObserver' in window) {
   const vigia = new IntersectionObserver((entradas) => {
     for (const e of entradas) e.target.classList.toggle('pausado', !e.isIntersecting);
   });
-  document.querySelectorAll('.abertura, .cartoes, .produtos, .passos, .contato').forEach((el) => vigia.observe(el));
+  document.querySelectorAll('.abertura, .faixa, .cartoes, .produtos, .passos, .contato').forEach((el) => vigia.observe(el));
 
   itens.forEach((item, i) => {
     item.style.transitionDelay = `${(i % 4) * 80}ms`;
@@ -155,5 +155,14 @@ if (botaoTema) {
     raiz.dataset.tema = novo;
     try { localStorage.setItem('hbTema', novo); } catch (e) {}
     rotular();
+  });
+}
+
+// Contagem de cliques por produto: só o nome do botão, sem cookie e sem identificar a pessoa.
+// O servidor (Caddy) responde /clique/* e guarda a linha; ver LEIA-ME.md. Fora do site publicado, não conta.
+if (location.hostname === 'hbone.com.br' && navigator.sendBeacon) {
+  document.addEventListener('click', (e) => {
+    const alvo = e.target.closest('[data-clique]');
+    if (alvo) navigator.sendBeacon('/clique/' + alvo.dataset.clique);
   });
 }
