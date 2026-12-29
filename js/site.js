@@ -175,7 +175,7 @@ if (vitrine) {
   const nomeTela = vitrine.querySelector('.vitrine__legenda strong');
   const telas = [
     { nome: 'HbOne OKR', img: caixa.querySelector('img') },
-    { nome: 'HbOne Qualidade', src: 'img/inicio-qualidade.webp', alt: 'Tela do HbOne Qualidade com o mapa que liga todos os processos da empresa' },
+    { nome: 'HbOne Qualidade', src: 'img/inicio-qualidade.webp?v=2', alt: 'Tela do HbOne Qualidade com o diagnóstico de maturidade e seu medidor' },
     { nome: 'HbOne Pets', src: 'img/inicio-pets.webp', alt: 'Página de um pet shop fictício feita com o HbOne Pets, com botão para agendar banho' },
     { nome: 'HbOne Menus', src: 'img/inicio-menus.webp', alt: 'Cardápio digital de uma açaiteria fictícia feito com o HbOne Menus' },
   ];
