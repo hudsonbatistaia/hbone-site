@@ -528,7 +528,9 @@ font-weight: 700; color: var(--ciano); text-decoration: none;
 .produtos--tres .produto__acao { font-size: .82rem; white-space: nowrap; }
 .produtos--tres .produto__acao svg { width: 15px; height: 15px; }
 }
-@media (max-width: 960px) { .produtos--tres { grid-template-columns: 1fr; } }
+.produtos--dois { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 961px) { .produtos--dois .produto__acoes { justify-content: flex-start; gap: 10px 24px; } }
+@media (max-width: 960px) { .produtos--tres, .produtos--dois { grid-template-columns: 1fr; } }
 .contato { position: relative; isolation: isolate; overflow: hidden; background: var(--noite); padding: 84px 0; text-align: center; }
 .contato__brilho {
 position: absolute; inset: 0; z-index: -1;
@@ -910,7 +912,7 @@ background-image: linear-gradient(rgb(11 31 51 / .05) 1px, transparent 1px), lin
         <h2 class="revelar">Soluções prontas para usar</h2>
         <p class="secao__intro revelar">Sistemas e sites da HbOne que o seu negócio começa a usar sem precisar desenvolver do zero.</p>
         <h3 class="grupo revelar">Sistemas</h3>
-        <div class="produtos produtos--tres">
+        <div class="produtos produtos--tres produtos--dois">
           <article class="produto produto--fale produto--medio revelar">
             <div class="produto__topo"><span class="produto__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v5H4z M14 15h6v5h-6z M7 9v4a2 2 0 0 0 2 2h5 M14 6.5h6 M17 4v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="estado estado--disponivel">Disponível</span></div>
             <h3>HbOne Qualidade</h3>
@@ -940,6 +942,21 @@ background-image: linear-gradient(rgb(11 31 51 / .05) 1px, transparent 1px), lin
                   <a class="fale__opcao" href="mailto:contato@hbone.com.br?subject=HbOne%20OKR" data-copiar="contato@hbone.com.br"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17v11h-17z M3.5 7l8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>E-mail<em>contato@hbone.com.br</em></a>
                 </div>
               </div><a class="produto__acao produto__acao--demo" href="https://demo-okr.hbone.com.br" target="_blank" rel="noopener">Ver demonstração <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          </article>
+          <article class="produto produto--fale produto--medio revelar">
+            <div class="produto__topo"><span class="produto__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="10" r="1.8" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="6" r="1.8" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="14" cy="6" r="1.8" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.5" cy="10" r="1.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11.5c-2.6 0-5 3-5 5.2 0 1.5 1.2 2.3 2.6 2.3 1 0 1.6-.4 2.4-.4s1.4.4 2.4.4c1.4 0 2.6-.8 2.6-2.3 0-2.2-2.4-5.2-5-5.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><span class="estado estado--disponivel">Disponível</span></div>
+            <h3>HbOne Pets</h3>
+            <p>Agenda online por porte, ficha do pet e loja de produtos num só lugar. O cliente agenda pelo link e acompanha o atendimento pelo celular.</p>
+            <div class="produto__acoes"><div class="fale fale--cartao">
+                <a class="botao botao--principal fale__botao" href="#contato" aria-controls="fale-pets">
+                  Fale com a HbOne
+                  <svg class="fale__seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+                <div class="fale__balao" id="fale-pets" hidden>
+                  <a class="fale__opcao" href="https://wa.me/5592995062808?text=Ol%C3%A1!%20Vi%20o%20HbOne%20Pets%20no%20site%20e%20quero%20entender%20como%20funciona%20para%20o%20meu%20pet%20shop." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.4 19z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>WhatsApp<em>(92) 99506-2808</em></a>
+                  <a class="fale__opcao" href="mailto:contato@hbone.com.br?subject=HbOne%20Pets" data-copiar="contato@hbone.com.br"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17v11h-17z M3.5 7l8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>E-mail<em>contato@hbone.com.br</em></a>
+                </div>
+              </div><a class="produto__acao produto__acao--demo" href="https://demo-pets.hbone.com.br" target="_blank" rel="noopener">Ver demonstração <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
           </article>
           <article class="produto produto--fale produto--medio revelar">
             <div class="produto__topo"><span class="produto__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="estado estado--disponivel">Disponível</span></div>
