@@ -545,6 +545,14 @@ font-weight: 700; color: var(--ciano); text-decoration: none;
 @media (min-width: 961px) { .produtos--dois .produto__acoes { justify-content: flex-start; gap: 10px 24px; } }
 @media (max-width: 960px) { .produtos--tres, .produtos--dois { grid-template-columns: 1fr; } }
 .tela__foto { display: block; width: 100%; height: auto; }
+.tela__fotos { position: relative; }
+.tela__foto + .tela__foto { position: absolute; inset: 0; opacity: 0; transition: opacity .8s ease; }
+.tela__foto + .tela__foto.ativa { opacity: 1; }
+.vitrine__pontos { display: flex; justify-content: center; margin-top: 6px; }
+.vitrine__pontos button { display: grid; place-items: center; width: 32px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
+.vitrine__pontos button::before { content: ""; width: 8px; height: 8px; border-radius: 99px; background: #7d93a6; transition: width .3s, background-color .3s; }
+.vitrine__pontos button[aria-pressed="true"]::before { width: 22px; background: var(--ciano); }
+:root[data-tema="claro"] .vitrine__pontos button[aria-pressed="true"]::before { background: var(--destaque); }
 .vitrine__legenda { margin: 22px 0 0; text-align: center; font-size: .82rem; color: #8ea4b6; }
 .produto__foto { display: block; width: calc(100% + 44px); max-width: none; height: auto; margin: -22px -22px 18px; border-bottom: 1px solid rgb(255 255 255 / .1); border-radius: var(--raio) var(--raio) 0 0; }
 .site__cabeca .estado { margin-left: auto; }
@@ -792,7 +800,7 @@ background-image: linear-gradient(rgb(11 31 51 / .05) 1px, transparent 1px), lin
 :root[data-tema="claro"] .abertura__brilho { -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 96%); mask-image: linear-gradient(to bottom, #000 55%, transparent 96%); }
   </style>
   <!-- css:fim -->
-  <script src="js/site.js?v=11" defer></script>
+  <script src="js/site.js?v=12" defer></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -847,9 +855,9 @@ background-image: linear-gradient(rgb(11 31 51 / .05) 1px, transparent 1px), lin
         <div class="vitrine">
           <div class="tela">
             <div class="tela__barra" aria-hidden="true"><i></i><i></i><i></i></div>
-            <img class="tela__foto" src="img/inicio.webp" width="1280" height="800" fetchpriority="high" alt="Tela do HbOne OKR com o progresso do trimestre, a situação dos objetivos e a evolução semana a semana">
+            <div class="tela__fotos"><img class="tela__foto" src="img/inicio.webp" width="1280" height="800" fetchpriority="high" alt="Tela do HbOne OKR com o progresso do trimestre, a situação dos objetivos e a evolução semana a semana"></div>
           </div>
-          <p class="vitrine__legenda">Tela real do HbOne OKR, com dados fictícios</p>
+          <p class="vitrine__legenda">Tela real do <strong>HbOne OKR</strong>, com dados fictícios</p>
         </div>
       </div>
     </section>
@@ -898,7 +906,7 @@ background-image: linear-gradient(rgb(11 31 51 / .05) 1px, transparent 1px), lin
         <h3 class="grupo revelar">Sistemas</h3>
         <div class="produtos produtos--tres produtos--dois">
           <article class="produto produto--medio revelar">
-            <img class="produto__foto" src="img/qualidade.webp" width="1280" height="520" loading="lazy" alt="Tela de um processo aprovado, com código, versão, responsável e situação">
+            <img class="produto__foto" src="img/qualidade.webp?v=2" width="1280" height="520" loading="lazy" alt="Mapa que mostra como os processos da empresa se ligam, com a situação de cada um">
             <div class="site__cabeca"><span class="produto__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v5H4z M14 15h6v5h-6z M7 9v4a2 2 0 0 0 2 2h5 M14 6.5h6 M17 4v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>HbOne Qualidade</h3><span class="estado estado--disponivel">Disponível</span></div>
             <p>Processos, riscos e auditorias num só lugar, com dono em cada etapa e aprovação registrada.</p>
             <p class="produto__preco">Valor sob consulta</p>
@@ -912,14 +920,14 @@ background-image: linear-gradient(rgb(11 31 51 / .05) 1px, transparent 1px), lin
             <div class="produto__acoes"><a class="botao botao--principal produto__ver" data-clique="okr-demo" aria-label="Ver demonstração: HbOne OKR" href="https://demo-okr.hbone.com.br" target="_blank" rel="noopener">Ver demonstração <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="produto__acao produto__quero" data-clique="okr-whatsapp" aria-label="Quero este (HbOne OKR): abre o WhatsApp" href="https://wa.me/5592995062808?text=Ol%C3%A1!%20Vi%20o%20HbOne%20OKR%20no%20site%20e%20quero%20entender%20como%20funciona%20para%20a%20minha%20empresa." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.4 19z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>Quero este</a></div>
           </article>
           <article class="produto produto--medio revelar">
-            <img class="produto__foto" src="img/pets.webp" width="1280" height="520" loading="lazy" alt="Página de um pet shop fictício, com botão para agendar banho">
+            <img class="produto__foto" src="img/pets.webp?v=2" width="1280" height="520" loading="lazy" alt="Página de um pet shop fictício, com botão para agendar banho">
             <div class="site__cabeca"><span class="produto__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="10" r="1.8" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="6" r="1.8" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="14" cy="6" r="1.8" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.5" cy="10" r="1.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11.5c-2.6 0-5 3-5 5.2 0 1.5 1.2 2.3 2.6 2.3 1 0 1.6-.4 2.4-.4s1.4.4 2.4.4c1.4 0 2.6-.8 2.6-2.3 0-2.2-2.4-5.2-5-5.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><h3>HbOne Pets</h3><span class="estado estado--disponivel">Disponível</span></div>
             <p>Agenda online por porte, ficha do pet e loja de produtos num só lugar. O cliente agenda pelo link e acompanha o atendimento pelo celular.</p>
             <p class="produto__preco"><strong>R$ 59/mês</strong> + R$ 99 de implantação · 30&nbsp;dias&nbsp;grátis</p>
             <div class="produto__acoes"><a class="botao botao--principal produto__ver" data-clique="pets-demo" aria-label="Ver demonstração: HbOne Pets" href="https://demo-pets.hbone.com.br" target="_blank" rel="noopener">Ver demonstração <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="produto__acao produto__quero" data-clique="pets-whatsapp" aria-label="Quero este (HbOne Pets): abre o WhatsApp" href="https://wa.me/5592995062808?text=Ol%C3%A1!%20Vi%20o%20HbOne%20Pets%20no%20site%20e%20quero%20entender%20como%20funciona%20para%20o%20meu%20pet%20shop." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.4 19z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>Quero este</a></div>
           </article>
           <article class="produto produto--medio revelar">
-            <img class="produto__foto" src="img/menus.webp" width="1280" height="520" loading="lazy" alt="Cardápio digital de uma lanchonete fictícia, com combos e preços">
+            <img class="produto__foto" src="img/menus.webp?v=2" width="1280" height="520" loading="lazy" alt="Cardápio digital de uma açaiteria fictícia, com horário, entrega e categorias">
             <div class="site__cabeca"><span class="produto__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>HbOne Menus</h3><span class="estado estado--disponivel">Disponível</span></div>
             <p>Cardápio digital em que o pedido cai direto no painel da loja, sem comissão por venda.</p>
             <p class="produto__preco"><strong>R$ 79,90/mês</strong> · 1º mês grátis</p>

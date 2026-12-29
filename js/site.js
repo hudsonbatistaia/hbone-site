@@ -166,3 +166,60 @@ if (location.hostname === 'hbone.com.br' && navigator.sendBeacon) {
     if (alvo) navigator.sendBeacon('/clique/' + alvo.dataset.clique);
   });
 }
+
+// Abertura: alterna as telas reais dos sistemas. Para com o mouse em cima, fora da tela ou depois que a pessoa escolhe uma;
+// com "reduzir movimento" ligado, só troca pelos pontos. Sem JavaScript, fica a tela do HbOne OKR.
+const vitrine = document.querySelector('.vitrine');
+if (vitrine) {
+  const caixa = vitrine.querySelector('.tela__fotos');
+  const nomeTela = vitrine.querySelector('.vitrine__legenda strong');
+  const telas = [
+    { nome: 'HbOne OKR', img: caixa.querySelector('img') },
+    { nome: 'HbOne Qualidade', src: 'img/inicio-qualidade.webp', alt: 'Tela do HbOne Qualidade com o mapa que liga todos os processos da empresa' },
+    { nome: 'HbOne Pets', src: 'img/inicio-pets.webp', alt: 'Página de um pet shop fictício feita com o HbOne Pets, com botão para agendar banho' },
+    { nome: 'HbOne Menus', src: 'img/inicio-menus.webp', alt: 'Cardápio digital de uma açaiteria fictícia feito com o HbOne Menus' },
+  ];
+  // as outras telas só baixam depois que a página abriu
+  const preparar = async () => {
+    await Promise.all(telas.map((t) => {
+      if (t.img) return null;
+      t.img = new Image(1280, 800);
+      t.img.className = 'tela__foto';
+      t.img.alt = t.alt;
+      t.img.src = t.src;
+      return t.img.decode().catch(() => { t.falhou = true; });
+    }));
+    const prontas = telas.filter((t) => !t.falhou);
+    if (prontas.length < 2) return;
+    const pontos = document.createElement('div');
+    pontos.className = 'vitrine__pontos';
+    let atual = 0, escolheu = false, emCima = false, naTela = true;
+    const mostrar = (n) => {
+      atual = n;
+      prontas.forEach((t, i) => {
+        t.img.classList.toggle('ativa', i === n);
+        t.img.setAttribute('aria-hidden', String(i !== n));
+        t.botao.setAttribute('aria-pressed', String(i === n));
+      });
+      nomeTela.textContent = prontas[n].nome;
+    };
+    prontas.forEach((t, i) => {
+      if (i) caixa.append(t.img);
+      t.botao = document.createElement('button');
+      t.botao.type = 'button';
+      t.botao.setAttribute('aria-label', 'Mostrar a tela do ' + t.nome);
+      t.botao.addEventListener('click', () => { escolheu = true; mostrar(i); });
+      pontos.append(t.botao);
+    });
+    vitrine.append(pontos);
+    mostrar(0);
+    vitrine.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') emCima = true; });
+    vitrine.addEventListener('pointerleave', () => { emCima = false; });
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { naTela = e.isIntersecting; }).observe(vitrine);
+    const semMovimento = matchMedia('(prefers-reduced-motion: reduce)');
+    setInterval(() => {
+      if (!escolheu && !emCima && naTela && !document.hidden && !semMovimento.matches) mostrar((atual + 1) % prontas.length);
+    }, 4500);
+  };
+  if (document.readyState === 'complete') preparar(); else addEventListener('load', preparar);
+}

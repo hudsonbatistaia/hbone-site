@@ -569,6 +569,14 @@ main:focus { outline: none; }
 
 /* ---------- Telas reais, preço e dúvidas ---------- */
 .tela__foto { display: block; width: 100%; height: auto; }
+.tela__fotos { position: relative; }
+.tela__foto + .tela__foto { position: absolute; inset: 0; opacity: 0; transition: opacity .8s ease; }
+.tela__foto + .tela__foto.ativa { opacity: 1; }
+.vitrine__pontos { display: flex; justify-content: center; margin-top: 6px; }
+.vitrine__pontos button { display: grid; place-items: center; width: 32px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
+.vitrine__pontos button::before { content: ""; width: 8px; height: 8px; border-radius: 99px; background: #7d93a6; transition: width .3s, background-color .3s; }
+.vitrine__pontos button[aria-pressed="true"]::before { width: 22px; background: var(--ciano); }
+:root[data-tema="claro"] .vitrine__pontos button[aria-pressed="true"]::before { background: var(--destaque); }
 .vitrine__legenda { margin: 22px 0 0; text-align: center; font-size: .82rem; color: #8ea4b6; }
 .produto__foto { display: block; width: calc(100% + 44px); max-width: none; height: auto; margin: -22px -22px 18px; border-bottom: 1px solid rgb(255 255 255 / .1); border-radius: var(--raio) var(--raio) 0 0; }
 .site__cabeca .estado { margin-left: auto; }
