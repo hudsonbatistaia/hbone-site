@@ -547,6 +547,21 @@ main:focus { outline: none; }
   .produtos--tres .produto__acao { font-size: .82rem; white-space: nowrap; }
   .produtos--tres .produto__acao svg { width: 15px; height: 15px; }
 }
+/* botões dos cartões: Ver demonstração (principal) + Quero este (link discreto) */
+.produto__ver { min-height: 40px; padding: 8px 18px; font-size: .88rem; gap: 8px; white-space: nowrap; }
+.produto__ver svg { width: 15px; height: 15px; }
+.produtos--tres .produto__acoes .produto__quero, .produto__quero { color: #fff; font-size: .88rem; }
+.produto__quero:hover { color: var(--ciano); }
+:root[data-tema="claro"] .produto__quero { color: var(--marca); }
+:root[data-tema="claro"] .produto__quero:hover { color: var(--destaque); }
+/* chamada final da seção */
+.produtos__fim { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; margin-top: 44px; padding: 22px 26px; border-radius: var(--raio); border: 1px solid rgb(255 255 255 / .1); background: rgb(255 255 255 / .04); }
+.produtos__fim p { margin: 0; font-weight: 700; color: #fff; }
+.produtos__fim .fale__balao { top: auto; bottom: calc(100% + 10px); transform-origin: bottom right; transform: translateY(6px) scale(.98); left: auto; right: 0; }
+.produtos__fim .fale.aberto .fale__balao { transform: none; }
+:root[data-tema="claro"] .produtos__fim { background: var(--cartao); border-color: var(--borda); box-shadow: var(--sombra); }
+:root[data-tema="claro"] .produtos__fim p { color: var(--marca); }
+@media (max-width: 640px) { .produtos__fim .fale__balao { left: 0; right: auto; transform-origin: bottom left; } }
 /* bloco com 4 sistemas: 2 por linha, cartões mais largos e botões à esquerda */
 .produtos--dois { grid-template-columns: repeat(2, 1fr); }
 @media (min-width: 961px) { .produtos--dois .produto__acoes { justify-content: flex-start; gap: 10px 24px; } }
